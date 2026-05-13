@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+/* Cabinet Grotesk - Headings */
+@font-face {
+  font-family: 'Cabinet Grotesk';
+  src: url('./assets/fonts/cabinet-font/CabinetGrotesk-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Cabinet Grotesk';
+  src: url('./assets/fonts/cabinet-font/CabinetGrotesk-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Cabinet Grotesk';
+  src: url('./assets/fonts/cabinet-font/CabinetGrotesk-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Cabinet Grotesk';
+  src: url('./assets/fonts/cabinet-font/CabinetGrotesk-Extrabold.otf') format('opentype');
+  font-weight: 800;
+  font-style: normal;
+}
+
+/* Supreme - Body Text */
+@font-face {
+  font-family: 'Supreme';
+  src: url('./assets/fonts/supreme-font/Supreme-Light.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Supreme';
+  src: url('./assets/fonts/supreme-font/Supreme-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Supreme';
+  src: url('./assets/fonts/supreme-font/Supreme-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Supreme';
+  src: url('./assets/fonts/supreme-font/Supreme-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@theme {
+  --color-primary: #1a1a1a;
+  --color-secondary: #fdfcfb;
+  --color-accent: #c8553d;
+  --color-accent-dark: #a8432e;
+  --color-dark: #0d0d0d;
+  --color-muted: #71717a;
+  --color-glass: rgba(255, 255, 255, 0.4);
+  --color-glass-dark: rgba(253, 252, 251, 0.6);
+  --color-border: rgba(0, 0, 0, 0.05);
+
+  --font-sans: "Supreme", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: "Cabinet Grotesk", sans-serif;
+  
+  --shadow-premium: 0 20px 50px -12px rgba(0, 0, 0, 0.08);
+}
+
+:root {
+  --header-height: 80px;
+  --max-width: 1400px;
+  --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-spring: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* === RESETS & BASE === */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-secondary);
+  color: var(--color-primary);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* === LAYOUT === */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 3rem;
+}
+
+@media (max-width: 1024px) {
+  .container {
+    padding: 0 2rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 1.25rem;
+  }
+}
+
+/* === GLASS EFFECTS === */
+.glass {
+  background: var(--color-glass);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid var(--color-border);
+}
+
+.glass-warm {
+  background: var(--color-glass-dark);
+  backdrop-filter: blur(20px) saturate(200%);
+  -webkit-backdrop-filter: blur(20px) saturate(200%);
+  border: 1px solid var(--color-border);
+}
+
+/* === TYPOGRAPHY === */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+/* === SCROLLBAR === */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* === SELECTION === */
+::selection {
+  background: var(--color-accent);
+  color: white;
+}
