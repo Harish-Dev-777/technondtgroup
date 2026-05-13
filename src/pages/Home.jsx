@@ -10,7 +10,7 @@ import Container from "../components/ui/Container"
 
 const Home = () => {
   return (
-    <main className="pt-32 pb-20">
+    <main className="pb-20">
       <Hero/>
       <Container>
         <OurClients/>
